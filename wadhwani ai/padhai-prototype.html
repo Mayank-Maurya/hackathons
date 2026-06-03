@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>PadhAI — Clickable Prototype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Hanken+Grotesk:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0E3B3B; --ink2:#16403F; --teal:#0E7C66; --teal2:#12A88A;
+    --amber:#F2A23A; --red:#DC2626; --green:#16A34A;
+    --panel:#F2F6F5; --muted:#5C7470; --dark:#13302E; --line:#D9E4E1;
+    --serif:'Fraunces',Georgia,serif; --sans:'Hanken Grotesk',sans-serif; --deva:'Noto Sans Devanagari',sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:var(--sans);min-height:100vh;display:flex;flex-direction:column;
+    align-items:center;justify-content:center;padding:32px 16px;color:var(--dark);
+    background:
+      radial-gradient(1200px 600px at 15% -10%, #15514E 0%, transparent 55%),
+      radial-gradient(900px 500px at 110% 120%, #0c302f 0%, transparent 50%),
+      #0a2625;
+  }
+  .wrap{display:flex;flex-direction:column;align-items:center;gap:18px}
+  .topbar{display:flex;align-items:center;gap:12px;color:#cfe0dc;font-size:13px;letter-spacing:.04em}
+  .topbar .dot{width:7px;height:7px;border-radius:50%;background:var(--amber)}
+  .topbar b{color:#fff;font-weight:600}
+
+  /* phone */
+  .phone{
+    width:360px;height:740px;background:#fff;border-radius:42px;position:relative;overflow:hidden;
+    box-shadow:0 2px 0 rgba(255,255,255,.06) inset, 0 30px 70px rgba(0,0,0,.45), 0 0 0 11px #08201f, 0 0 0 13px #1a3b39;
+  }
+  .notch{position:absolute;top:0;left:50%;transform:translateX(-50%);width:130px;height:26px;background:#08201f;border-radius:0 0 16px 16px;z-index:40}
+  .statusbar{position:absolute;top:9px;left:0;right:0;display:flex;justify-content:space-between;padding:0 26px;font-size:12px;font-weight:600;color:var(--ink);z-index:30}
+  .statusbar .air{color:var(--teal);display:flex;align-items:center;gap:4px}
+
+  .screen{position:absolute;inset:0;padding:46px 22px 22px;display:none;flex-direction:column;animation:fade .4s ease}
+  .screen.active{display:flex}
+  @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+  .brand{display:flex;align-items:center;gap:10px}
+  .brand .mk{width:38px;height:38px;border-radius:11px;background:var(--ink);display:grid;place-items:center;color:var(--amber);font-family:var(--serif);font-weight:700;font-size:20px}
+  .brand h1{font-family:var(--serif);font-size:23px;color:var(--ink);font-weight:700;letter-spacing:-.01em}
+  .brand small{display:block;color:var(--muted);font-size:11.5px;font-weight:500;margin-top:1px}
+
+  .h2{font-family:var(--serif);font-size:21px;color:var(--ink);font-weight:600;line-height:1.2}
+  .sub{color:var(--muted);font-size:13.5px;margin-top:6px;line-height:1.45}
+  .spacer{flex:1}
+
+  .btn{appearance:none;border:none;cursor:pointer;font-family:var(--sans);font-weight:600;border-radius:15px;transition:transform .12s ease, box-shadow .2s ease}
+  .btn:active{transform:scale(.97)}
+  .btn-primary{background:var(--teal);color:#fff;padding:16px;font-size:16px;width:100%;box-shadow:0 10px 24px rgba(14,124,102,.35)}
+  .btn-amber{background:var(--amber);color:#3a2606;padding:16px;font-size:16px;width:100%;box-shadow:0 10px 24px rgba(242,162,58,.35)}
+  .btn-ghost{background:var(--panel);color:var(--ink);padding:13px;font-size:14px;width:100%}
+
+  .card{background:var(--panel);border-radius:18px;padding:16px;cursor:pointer;transition:transform .12s,box-shadow .2s;border:1.5px solid transparent}
+  .card:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(14,59,59,.12);border-color:#d3e3df}
+  .card .tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--teal);background:#fff;border:1px solid var(--teal);padding:3px 9px;border-radius:20px}
+  .card .pg{font-family:var(--deva);font-size:16px;color:var(--ink);margin-top:9px;font-weight:500;line-height:1.5}
+
+  .passage{font-family:var(--deva);font-size:23px;line-height:1.85;color:var(--ink);font-weight:500}
+  .passage .w{padding:0 1px}
+  .ok{color:var(--green)}
+  .miss{color:var(--red);font-weight:700;text-decoration:line-through;text-decoration-thickness:2px}
+  .wrong{color:var(--red);font-weight:700;border-bottom:3px solid var(--red)}
+
+  .mic{width:120px;height:120px;border-radius:50%;background:var(--teal);display:grid;place-items:center;margin:0 auto;position:relative;cursor:pointer;box-shadow:0 14px 34px rgba(14,124,102,.4)}
+  .mic svg{width:46px;height:46px;fill:#fff}
+  .mic .ring{position:absolute;inset:0;border-radius:50%;border:3px solid var(--teal2);animation:pulse 1.6s ease-out infinite;opacity:0}
+  .mic .ring:nth-child(2){animation-delay:.5s}
+  .mic .ring:nth-child(3){animation-delay:1s}
+  @keyframes pulse{0%{transform:scale(1);opacity:.6}100%{transform:scale(1.7);opacity:0}}
+
+  .metrics{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px;margin-top:4px}
+  .metric{background:var(--ink);border-radius:14px;padding:12px 8px;text-align:center;color:#fff}
+  .metric .n{font-family:var(--serif);font-size:25px;font-weight:700;color:var(--amber);line-height:1}
+  .metric .l{font-size:10.5px;color:#9fb8b4;margin-top:5px;font-weight:500}
+
+  .practice{background:#fff;border:1.5px solid var(--amber);border-radius:14px;padding:13px 15px;margin-top:14px}
+  .practice .lab{font-size:11px;font-weight:700;color:var(--amber);letter-spacing:.05em}
+  .practice .ws{font-family:var(--deva);font-size:18px;color:var(--ink);font-weight:600;margin-top:5px}
+
+  .row{display:flex;align-items:center;justify-content:space-between;padding:13px 14px;background:var(--panel);border-radius:13px;margin-bottom:9px}
+  .row .nm{font-weight:600;color:var(--ink);font-size:14.5px}
+  .row .meta{font-size:11.5px;color:var(--muted);margin-top:2px}
+  .chip{font-size:11px;font-weight:700;padding:5px 11px;border-radius:20px}
+  .c-ok{background:#dcf5e8;color:#0a7a4f}
+  .c-em{background:#fef0d8;color:#a76a16}
+  .c-stuck{background:#fde0e0;color:#c22}
+
+  .hint{display:flex;align-items:center;gap:8px;color:#9fb8b4;font-size:12.5px}
+  .hint kbd{background:#13403e;color:#cfe0dc;border-radius:6px;padding:2px 8px;font-family:var(--sans);font-size:11px}
+  .dots{display:flex;gap:7px}
+  .dots i{width:8px;height:8px;border-radius:50%;background:#2a5654;transition:background .3s}
+  .dots i.on{background:var(--amber)}
+  .footnote{color:#7e9a96;font-size:11px;text-align:center;max-width:360px;line-height:1.5}
+  .offline-badge{display:inline-flex;align-items:center;gap:6px;background:#e8f3f0;color:var(--teal);font-size:11.5px;font-weight:700;padding:6px 12px;border-radius:20px;align-self:flex-start}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar"><span class="dot"></span><span><b>PadhAI</b> · clickable prototype</span></div>
+
+    <div class="phone" id="phone">
+      <div class="notch"></div>
+      <div class="statusbar"><span>9:41</span><span class="air">✈︎ Offline</span></div>
+
+      <!-- 1: HOME -->
+      <section class="screen active" data-screen="home">
+        <div class="brand"><div class="mk">प</div><div><h1>PadhAI</h1><small>The teacher's ear for every child</small></div></div>
+        <div class="spacer"></div>
+        <div class="offline-badge">✈︎ Works fully offline</div>
+        <h2 class="h2" style="margin-top:14px">Hear every child read — in 60 seconds.</h2>
+        <p class="sub">Pick a passage, let the child read it aloud, and PadhAI tells you exactly who's stuck and on which words.</p>
+        <div class="spacer"></div>
+        <button class="btn btn-primary" onclick="go('pick')">Start a reading</button>
+        <button class="btn btn-ghost" style="margin-top:10px" onclick="go('class')">View my class</button>
+      </section>
+
+      <!-- 2: PICK PASSAGE -->
+      <section class="screen" data-screen="pick">
+        <div class="brand"><div class="mk">प</div><div><h1 style="font-size:19px">Choose a passage</h1><small>Reading level cards (NIPUN)</small></div></div>
+        <div style="height:16px"></div>
+        <div class="card" onclick="go('read')"><span class="tag">GRADE 1 · सरल</span><div class="pg">राम के पास एक लाल गेंद है।</div></div>
+        <div style="height:11px"></div>
+        <div class="card" onclick="go('read')" style="border-color:var(--teal)"><span class="tag">GRADE 2 · कहानी</span><div class="pg">सुबह सूरज निकलता है और चिड़िया गाती है।</div></div>
+        <div style="height:11px"></div>
+        <div class="card" onclick="go('read')"><span class="tag">GRADE 2 · आसान</span><div class="pg">छोटी मीना रोज़ स्कूल जाती है।</div></div>
+        <div class="spacer"></div>
+        <p class="sub" style="text-align:center">Tap a card to begin the read-aloud.</p>
+      </section>
+
+      <!-- 3: READING -->
+      <section class="screen" data-screen="read">
+        <div class="brand"><div class="mk">प</div><div><h1 style="font-size:19px">Read aloud</h1><small>Grade 2 · कहानी</small></div></div>
+        <div style="height:22px"></div>
+        <div class="passage" style="text-align:center">सुबह सूरज निकलता है और चिड़िया गाती है।</div>
+        <div class="spacer"></div>
+        <div class="mic" onclick="go('result')">
+          <span class="ring"></span><span class="ring"></span><span class="ring"></span>
+          <svg viewBox="0 0 24 24"><path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11h-2z"/></svg>
+        </div>
+        <p class="sub" style="text-align:center;margin-top:18px">Listening… tap the mic when the child finishes.</p>
+        <div class="spacer"></div>
+      </section>
+
+      <!-- 4: RESULT -->
+      <section class="screen" data-screen="result">
+        <div class="brand"><div class="mk">प</div><div><h1 style="font-size:19px">Reading result</h1><small>Scored on device · offline</small></div></div>
+        <div style="height:16px"></div>
+        <div class="passage">
+          <span class="w ok">सुबह</span> <span class="w ok">सूरज</span> <span class="w wrong">निकलता</span> <span class="w ok">है</span> <span class="w miss">और</span> <span class="w ok">चिड़िया</span> <span class="w ok">गाती</span> <span class="w ok">है।</span>
+        </div>
+        <p class="sub" style="margin-top:8px">🟢 correct · <span style="color:var(--red)">underlined = mispronounced · struck-through = skipped</span></p>
+        <div style="height:14px"></div>
+        <div class="metrics">
+          <div class="metric"><div class="n">75%</div><div class="l">Accuracy</div></div>
+          <div class="metric"><div class="n">28</div><div class="l">WCPM</div></div>
+          <div class="metric"><div class="n" style="font-size:14px;padding-top:5px">Grade 2<br>emerging</div><div class="l">Level</div></div>
+        </div>
+        <div class="practice"><div class="lab">👉 PRACTICE THESE WORDS</div><div class="ws">निकलता · और</div></div>
+        <div class="spacer"></div>
+        <button class="btn btn-amber" onclick="go('class')">Save to class →</button>
+      </section>
+
+      <!-- 5: TEACHER CLASS VIEW -->
+      <section class="screen" data-screen="class">
+        <div class="brand"><div class="mk">प</div><div><h1 style="font-size:19px">My class · Grade 2</h1><small>26 children · who needs help</small></div></div>
+        <div style="height:14px"></div>
+        <div class="row"><div><div class="nm">Aarav</div><div class="meta">WCPM 52 · clean read</div></div><span class="chip c-ok">On track</span></div>
+        <div class="row"><div><div class="nm">Meena</div><div class="meta">WCPM 28 · 2 words to practice</div></div><span class="chip c-em">Emerging</span></div>
+        <div class="row" style="border:1.5px solid var(--red)"><div><div class="nm">Sahil</div><div class="meta">WCPM 11 · skips most words</div></div><span class="chip c-stuck">Needs help</span></div>
+        <div class="row"><div><div class="nm">Priya</div><div class="meta">WCPM 47 · 1 word to practice</div></div><span class="chip c-ok">On track</span></div>
+        <div class="row"><div><div class="nm">Rohit</div><div class="meta">WCPM 24 · fluency improving</div></div><span class="chip c-em">Emerging</span></div>
+        <div class="spacer"></div>
+        <button class="btn btn-primary" onclick="go('home')">Start next reading</button>
+        <p class="sub" style="text-align:center;margin-top:10px">Phase-2 view · syncs when a signal appears</p>
+      </section>
+
+    </div>
+
+    <div class="dots" id="dots"></div>
+    <div class="hint">Tap buttons to walk the flow &nbsp;·&nbsp; <kbd>←</kbd> <kbd>→</kbd> to step</div>
+    <p class="footnote">Clickable prototype for SahAI for Shiksha 2026 · Problem 2.2 — Foundational Literacy &amp; Numeracy. Demo voice stands in for a child reader; Phase&nbsp;2 runs the same loop on a low-cost Android, validated on children's speech.</p>
+  </div>
+
+<script>
+  const order = ['home','pick','read','result','class'];
+  const dots = document.getElementById('dots');
+  order.forEach(()=>{const i=document.createElement('i');dots.appendChild(i);});
+  function paintDots(name){
+    const idx = order.indexOf(name);
+    [...dots.children].forEach((d,i)=>d.classList.toggle('on', i===idx));
+  }
+  function go(name){
+    document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+    const el=document.querySelector(`[data-screen="${name}"]`);
+    if(el){el.classList.add('active');paintDots(name);}
+  }
+  function current(){const a=document.querySelector('.screen.active');return a?a.dataset.screen:'home';}
+  document.addEventListener('keydown',e=>{
+    const i=order.indexOf(current());
+    if(e.key==='ArrowRight') go(order[Math.min(i+1,order.length-1)]);
+    if(e.key==='ArrowLeft') go(order[Math.max(i-1,0)]);
+  });
+  paintDots('home');
+</script>
+</body>
+</html>
