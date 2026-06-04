@@ -1,0 +1,12 @@
+# Core — required for the mock backend (the demo + replay engine).
+# These must be enough to run everything with DGB_MODEL_BACKEND=mock.
+fastapi>=0.110
+uvicorn[standard]>=0.27
+python-dotenv>=1.0
+pytest>=8.0
+httpx>=0.27
+
+# Live backend only (DGB_MODEL_BACKEND=azure). Not needed to boot the app.
+# Installed lazily; the mock path never imports these.
+# agent-framework>=0.1
+# agent-framework-azure-ai>=0.1

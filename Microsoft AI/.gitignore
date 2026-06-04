@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+.pytest_cache/
+.DS_Store
+# Per-run sandboxes the SDEs write into (kept out of git; replays live in runs/).
+workspaces/
+*.egg-info/

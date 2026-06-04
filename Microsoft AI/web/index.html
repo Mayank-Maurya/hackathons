@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Don't Go Bankrupt — agent swarm under budget</title>
+  <link rel="stylesheet" href="/styles.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><text y='14' font-size='14'>💸</text></svg>" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">💸</span>
+      <div>
+        <h1>Don't Go Bankrupt</h1>
+        <p class="tag">A cost-governed agent swarm trying to ship before the money runs out.</p>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <span id="backend-badge" class="badge">mock</span>
+      <span id="status-pill" class="pill idle">IDLE</span>
+    </div>
+  </header>
+
+  <section class="controls">
+    <label class="ctl">
+      <span>Product brief</span>
+      <input id="brief" type="text" value="URL shortener" />
+    </label>
+    <label class="ctl">
+      <span>Difficulty — work units to ship</span>
+      <input id="rounds" type="range" min="2" max="16" value="10" />
+      <output id="rounds-val">10</output>
+    </label>
+    <label class="ctl">
+      <span>Starting runway</span>
+      <select id="treasury">
+        <option value="">Default (1000)</option>
+        <option value="1400">Comfortable (1400)</option>
+        <option value="1000" selected>Tight (1000)</option>
+        <option value="780">Brutal (780)</option>
+      </select>
+    </label>
+    <button id="start" class="primary">▶ Start run</button>
+  </section>
+
+  <main class="grid">
+    <!-- Runway / treasury -->
+    <section class="card runway-card">
+      <div class="card-head">
+        <h2>Runway</h2>
+        <span id="round-badge" class="mini">round 0</span>
+      </div>
+      <div class="runway-figure">
+        <span id="runway-pct">100%</span>
+        <small>of starting treasury</small>
+      </div>
+      <div class="runway-track">
+        <div id="runway-fill" class="runway-fill"></div>
+        <i class="mark" style="left:40%" data-l="40% pause"></i>
+        <i class="mark" style="left:25%" data-l="25% downgrade"></i>
+        <i class="mark" style="left:15%" data-l="15% escalate"></i>
+      </div>
+      <div class="runway-nums">
+        <div><span class="k">Balance</span><b id="balance">—</b></div>
+        <div><span class="k">Treasury</span><b id="treasury-start">—</b></div>
+        <div><span class="k">Burn / round</span><b id="burn-rate">—</b></div>
+      </div>
+    </section>
+
+    <!-- Agents -->
+    <section class="card agents-card">
+      <div class="card-head"><h2>The swarm</h2><span class="mini" id="model-note"></span></div>
+      <div id="agents" class="agents"></div>
+    </section>
+
+    <!-- Activity feed -->
+    <section class="card feed-card">
+      <div class="card-head"><h2>Activity</h2><span class="mini" id="event-count">0 events</span></div>
+      <ul id="feed" class="feed"></ul>
+    </section>
+  </main>
+
+  <!-- Escalation modal -->
+  <div id="modal" class="modal-backdrop hidden">
+    <div class="modal">
+      <div class="modal-head">
+        <span class="siren">⚠️</span>
+        <h2>The CFO needs a decision</h2>
+      </div>
+      <p id="modal-reason" class="modal-reason"></p>
+      <div class="modal-meta">
+        <span>Runway <b id="modal-runway">—</b></span>
+        <span>Balance <b id="modal-balance">—</b></span>
+      </div>
+      <div id="modal-options" class="modal-options"></div>
+      <p class="modal-foot">You are the CEO. Deterministic policy got you here — the call is yours.</p>
+    </div>
+  </div>
+
+  <!-- Result banner -->
+  <div id="result" class="result hidden"><span id="result-text"></span></div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

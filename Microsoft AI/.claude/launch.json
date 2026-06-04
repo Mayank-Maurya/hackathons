@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "dgb",
+      "runtimeExecutable": ".venv/bin/python",
+      "runtimeArgs": ["-m", "dgb.api"],
+      "port": 8000
+    }
+  ]
+}
