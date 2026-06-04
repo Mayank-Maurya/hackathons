@@ -147,7 +147,7 @@ const HANDLERS = {
     feed("👤", "decision", `<b>CEO decided:</b> ${esc(p.label)}`, "");
   },
   run_finished(p) { setStatus(p.outcome); showResult(p.outcome); feed("🏁", "run_finished", `${p.outcome.toUpperCase()} after ${p.round} rounds`, fmt(p.balance)); $("start").disabled = false; },
-  cap_blocked(p) { toast("Live run blocked by the global cap — showing replay."); $("start").disabled = false; },
+  cap_blocked(p) { toast(p.reason || "Live run blocked by the global cap — showing replay."); setStatus("idle"); $("start").disabled = false; },
 };
 
 // ---------------------------------------------------------------- renderers

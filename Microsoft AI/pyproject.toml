@@ -12,9 +12,11 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
+# The live backend. The Azure OpenAI client ships inside the agent-framework
+# meta-package (agent_framework.openai.OpenAIChatClient, pointed at an Azure
+# endpoint). Install with: pip install -e ".[azure]"
 azure = [
-    "agent-framework>=0.1",
-    "agent-framework-azure-ai>=0.1",
+    "agent-framework>=1.7",
 ]
 
 [build-system]

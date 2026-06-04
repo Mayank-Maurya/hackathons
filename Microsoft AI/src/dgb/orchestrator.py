@@ -40,10 +40,12 @@ from .governor import LiveGovernor
 # blocks on the human's WS answer.
 DecisionProvider = Callable[[Escalation], Optional[str]]
 
-# An action executor: actually do an agent's work and return (tokens_in,
-# tokens_out, detail). The mock simulates; Phase 2 swaps in real agents/tools.
+# An action executor: actually do an agent's work on the authorized model and
+# return (tokens_in, tokens_out, detail). The mock simulates and reports the
+# tokens it "spent"; the azure runtime runs a real agent (whose middleware has
+# already recorded the spend) and returns (0, 0, detail).
 ActionResult = tuple[int, int, str]
-ActionFn = Callable[["Orchestrator", Role, str], ActionResult]
+ActionFn = Callable[["Orchestrator", Role, str, str], ActionResult]
 
 # A validator: return True if the shipped artifact passes acceptance tests.
 ValidateFn = Callable[["Orchestrator"], bool]
@@ -55,7 +57,7 @@ SDES: tuple[Role, ...] = (Role.SDE_1, Role.SDE_2)
 SCOPE_CUT_UNITS = 3
 
 
-def _mock_action(orc: "Orchestrator", role: Role, kind: str) -> ActionResult:
+def _mock_action(orc: "Orchestrator", role: Role, kind: str, model: str) -> ActionResult:
     """Deterministic mock: token usage straight from the cost model's estimate."""
     ti, to = orc.cost_model.estimate(kind)
     details = {
@@ -96,6 +98,7 @@ class Orchestrator:
         act_fn: ActionFn = _mock_action,
         validate_fn: ValidateFn = _mock_validate,
         step_delay: float = 0.0,
+        backend: str = "mock",
     ) -> None:
         self.brief = brief
         self.brief_slug = brief.strip().lower().replace(" ", "_")[:40] or "product"
@@ -114,10 +117,18 @@ class Orchestrator:
         # display delay only — it never touches the event-based economy.
         self.step_delay = step_delay
         self.frontier = cost_model.frontier.name
+        self.backend = backend
+        # On the azure backend the cost middleware records real token spend, so
+        # the loop must NOT also record. The mock records its simulated usage.
+        self.middleware_records = False
+        self.workspace = None
         # Accumulated build progress (SDE-rounds of work completed).
         self.completed = 0
         # The orchestrator owns the round counter (the Governor is told via tick).
         self.current_round = 0
+
+        if backend == "azure":
+            self._wire_azure_backend()
 
     # ---------------------------------------------------------------- helpers
     @property
@@ -137,25 +148,49 @@ class Orchestrator:
         )
 
     def _act(self, role: Role, kind: str, *, critical: bool) -> bool:
-        """Authorize -> (maybe) execute -> record. Returns True if it ran."""
+        """Admission control (pre-flight, before any spend) -> execute -> record."""
         gov = self.governor
-        ti, to, detail = self.act_fn(self, role, kind)
+        # Authorize on an ESTIMATE before the work happens. On azure this gates
+        # real money; on mock it gates the simulated spend. Either way the
+        # decision (allow/downgrade/deny) is made before act_fn runs.
+        est_in, est_out = self.cost_model.estimate(kind)
         auth = gov.authorize(
-            role, model=self.frontier, est_tokens_in=ti, est_tokens_out=to, critical=critical
+            role, model=self.frontier,
+            est_tokens_in=est_in, est_tokens_out=est_out, critical=critical,
         )
         if auth.decision.value == "deny":
             # Paused non-critical agent, or genuinely unaffordable.
             if gov.is_paused(role):
                 self._emit_action(role, "idle", "paused to conserve runway")
             return False
+        # Do the work on the authorized (possibly downgraded) model.
+        ti, to, detail = self.act_fn(self, role, kind, auth.model)
         self._emit_action(role, kind, detail)
-        gov.record(Usage(role=role, model=auth.model, tokens_in=ti, tokens_out=to))
+        if not self.middleware_records:
+            gov.record(Usage(role=role, model=auth.model, tokens_in=ti, tokens_out=to))
         self._pace()
         return True
 
     def _pace(self) -> None:
         if self.step_delay > 0:
             time.sleep(self.step_delay)
+
+    def _wire_azure_backend(self) -> None:
+        """Swap in real agents + sandboxed tools. The ship gate becomes the
+        brief's acceptance suite; the cost middleware records real token spend."""
+        from .agents import build_azure_runtime
+
+        workspace, act_fn, validate_fn = build_azure_runtime(
+            governor=self.governor, slug=self.brief_slug, cost_model=self.cost_model
+        )
+        self.workspace = workspace
+        self.act_fn = act_fn
+        self.validate_fn = validate_fn
+        self.middleware_records = True
+        # Real progress is measured by the test suite, not abstract work units:
+        # each round the SDEs build, then the Validator runs. One passing sprint
+        # ships, however many rounds of rework that takes.
+        self.rounds_to_pass = 1
 
     def _handle_escalation(self, esc: Escalation) -> None:
         """Ask the CEO, apply their choice on both sides of the seam."""
@@ -250,7 +285,7 @@ class Orchestrator:
             round=round_no,
             balance=round(gov.balance(), 2),
             runway_pct=gov.runway_pct(),
-            artifact_path=None,
+            artifact_path=str(self.workspace / "app.py") if self.workspace else None,
         )
         return RunReport(
             outcome=outcome,
@@ -295,6 +330,9 @@ def main(argv: list[str] | None = None) -> int:
                         help="how the CEO answers an escalation (headless)")
     args = parser.parse_args(argv)
 
+    import os
+
+    backend = os.environ.get("DGB_MODEL_BACKEND", "mock").lower()
     emitter = EventEmitter([stdout_sink])
     orc = Orchestrator(
         brief=args.brief,
@@ -303,8 +341,15 @@ def main(argv: list[str] | None = None) -> int:
         max_rounds=args.max_rounds,
         emitter=emitter,
         decide=_cli_decider(args.ceo_choice),
+        backend=backend,
     )
-    report = orc.run()
+    from .models import AzureConfigError
+
+    try:
+        report = orc.run()
+    except AzureConfigError as exc:
+        print(f"\n[azure] {exc}")
+        return 2
     print(
         f"\n=== {report.outcome.value.upper()} === "
         f"rounds={report.rounds} balance={report.balance:.1f} "

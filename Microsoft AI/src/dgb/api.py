@@ -137,6 +137,7 @@ class Hub:
             governor=governor,
             decide=decide,
             step_delay=STEP_DELAY_S,
+            backend=BACKEND,
         )
 
         def runner() -> None:
@@ -144,6 +145,16 @@ class Hub:
                 orc.run()
             except Exception as exc:  # never let a worker crash kill the server
                 self.status = "error"
+                # Surface it on the wire so the dashboard recovers instead of
+                # spinning on RUNNING forever (e.g. azure selected without creds).
+                try:
+                    emitter.emit(
+                        EventType.CAP_BLOCKED,
+                        reason=f"run failed: {exc}",
+                        global_cap_remaining=governor.global_cap_remaining(),
+                    )
+                except Exception:
+                    pass
                 print(f"[run error] {exc!r}")
 
         self._thread = threading.Thread(target=runner, name="dgb-run", daemon=True)
