@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&amp;family=Geist:wght@400;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-tertiary-fixed-variant": "#004f58",
+                    "inverse-on-surface": "#f0f1f2",
+                    "surface": "#f8f9fa",
+                    "inverse-primary": "#c7cf00",
+                    "surface-container-highest": "#e1e3e4",
+                    "inverse-surface": "#2e3132",
+                    "on-surface": "#191c1d",
+                    "on-error-container": "#93000a",
+                    "tertiary-container": "#e0faff",
+                    "on-secondary": "#ffffff",
+                    "secondary-fixed": "#e2e2e5",
+                    "on-primary-fixed": "#1c1d00",
+                    "primary-container": "#f5ff00",
+                    "tertiary": "#006875",
+                    "on-primary-container": "#707400",
+                    "surface-tint": "#5e6300",
+                    "primary-fixed-dim": "#c7cf00",
+                    "outline-variant": "#c9c8ab",
+                    "on-tertiary-fixed": "#001f24",
+                    "on-tertiary": "#ffffff",
+                    "surface-container": "#edeeef",
+                    "secondary-fixed-dim": "#c6c6c9",
+                    "secondary-container": "#e2e2e5",
+                    "on-error": "#ffffff",
+                    "on-tertiary-container": "#007b8a",
+                    "surface-container-low": "#f3f4f5",
+                    "error": "#ba1a1a",
+                    "on-secondary-fixed-variant": "#454749",
+                    "on-primary": "#ffffff",
+                    "on-primary-fixed-variant": "#474a00",
+                    "secondary": "#5d5e61",
+                    "surface-dim": "#d9dadb",
+                    "primary-fixed": "#e3ec00",
+                    "background": "#f8f9fa",
+                    "surface-variant": "#e1e3e4",
+                    "surface-container-high": "#e7e8e9",
+                    "surface-bright": "#f8f9fa",
+                    "on-secondary-fixed": "#1a1c1e",
+                    "on-background": "#191c1d",
+                    "tertiary-fixed-dim": "#00daf3",
+                    "outline": "#78795f",
+                    "tertiary-fixed": "#9cf0ff",
+                    "surface-container-lowest": "#ffffff",
+                    "on-surface-variant": "#474832",
+                    "on-secondary-container": "#636467",
+                    "error-container": "#ffdad6",
+                    "primary": "#5e6300"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "margin-mobile": "16px",
+                    "gutter": "16px",
+                    "margin-desktop": "32px",
+                    "container-max": "1280px",
+                    "unit": "4px"
+            },
+            "fontFamily": {
+                    "stat-lg": ["JetBrains Mono"],
+                    "headline-lg": ["Geist"],
+                    "display-lg": ["Geist"],
+                    "headline-lg-mobile": ["Geist"],
+                    "label-mono": ["JetBrains Mono"],
+                    "body-md": ["Geist"]
+            },
+            "fontSize": {
+                    "stat-lg": ["18px", {"lineHeight": "1", "fontWeight": "700"}],
+                    "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "800"}],
+                    "headline-lg-mobile": ["24px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                    "label-mono": ["12px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                    "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid #E0E0E0;
+        }
+        .pulsing-dot {
+            box-shadow: 0 0 8px rgba(34, 197, 94, 0.6);
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(1.2); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+        .active-glow {
+            box-shadow: 0 0 12px rgba(245, 255, 0, 0.4);
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body-md overflow-x-hidden">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-surface/70 backdrop-blur-xl border-b border-outline-variant/30">
+<div class="flex justify-between items-center px-gutter py-unit h-16 w-full max-w-container-max mx-auto">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary" data-icon="bolt">bolt</span>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile font-black text-on-surface tracking-tighter">BrandForge</h1>
+</div>
+<div class="flex items-center gap-4">
+<div class="hidden md:flex items-center gap-2 bg-surface-container px-3 py-1 rounded-full border border-outline-variant">
+<span class="w-2 h-2 bg-green-500 rounded-full pulsing-dot"></span>
+<span class="font-label-mono text-label-mono text-on-surface-variant uppercase">LATENCY: 14ms</span>
+</div>
+<button class="bg-primary-container text-on-primary-container px-4 py-2 rounded-full font-label-mono text-label-mono font-bold active-glow transition-all hover:scale-105">
+                    ON-DEVICE
+                </button>
+</div>
+</div>
+</header>
+<main class="pt-24 pb-32 px-gutter max-w-container-max mx-auto grid grid-cols-1 lg:grid-cols-12 gap-6">
+<!-- Left Sidebar: Filter/Telemetry -->
+<aside class="hidden lg:block lg:col-span-3 space-y-6">
+<div class="glass-panel p-6 rounded-xl">
+<h3 class="font-label-mono text-label-mono text-primary uppercase mb-4 tracking-widest">Queue Status</h3>
+<div class="space-y-4">
+<div class="flex justify-between items-center">
+<span class="text-on-surface-variant font-label-mono text-label-mono">Scheduled</span>
+<span class="font-stat-lg text-stat-lg">12</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="text-on-surface-variant font-label-mono text-label-mono">In Review</span>
+<span class="font-stat-lg text-stat-lg">04</span>
+</div>
+<div class="w-full bg-surface-variant h-1 rounded-full overflow-hidden">
+<div class="bg-primary-container h-full w-[65%] active-glow"></div>
+</div>
+</div>
+</div>
+<div class="glass-panel p-6 rounded-xl border-l-4 border-primary">
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-primary" data-icon="psychology">psychology</span>
+<span class="font-label-mono text-label-mono font-bold">Gemma 4 E2B Active</span>
+</div>
+<p class="text-[11px] font-label-mono text-on-secondary-fixed-variant leading-relaxed">
+                    Analyzing optimal engagement windows for scheduled "Morning Rituals" content...
+                </p>
+</div>
+</aside>
+<!-- Main Content: Scheduled Posts -->
+<section class="lg:col-span-9">
+<div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
+<div>
+<div class="flex items-center gap-2 mb-1">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="calendar_month">calendar_month</span>
+<span class="font-label-mono text-label-mono text-on-surface-variant uppercase tracking-widest">System Queue</span>
+</div>
+<h2 class="font-headline-lg text-headline-lg">Scheduled Posts</h2>
+</div>
+<div class="flex gap-2">
+<button class="flex items-center gap-2 border border-outline px-4 py-2 rounded-xl font-label-mono text-label-mono hover:bg-surface-variant transition-colors">
+<span class="material-symbols-outlined" data-icon="filter_list">filter_list</span>
+                        FILTER
+                    </button>
+<button class="bg-primary-container text-on-primary-container flex items-center gap-2 px-6 py-2 rounded-xl font-label-mono text-label-mono font-bold active-glow hover:scale-[1.02] transition-transform">
+<span class="material-symbols-outlined" data-icon="add">add</span>
+                        NEW POST
+                    </button>
+</div>
+</div>
+<!-- Posts List -->
+<div class="space-y-4">
+<!-- Card 1 -->
+<div class="group glass-panel p-4 md:p-6 rounded-xl flex flex-col md:flex-row gap-6 items-center hover:border-primary transition-all duration-300">
+<div class="relative w-full md:w-40 aspect-square md:aspect-video rounded-lg overflow-hidden border border-outline-variant">
+<img alt="Thumbnail" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida/AP1WRLuCNAgKUVq-2M7hDokOUeqyZCTdz_M_5vtyriEjIjGHUeYr1e1wxHEr8NDNiZBeWufowqbtu0k_T8hl0D9eY99VW7T0be5G5_WOhESeY42toGyCuGxCl7wBUcZBybCodwB4nPrvaP9vSxBGRlR0EcuP22csZZ2VdMpqsD_XP2lCMIn_oCDOWm7ucJdqF1VKgaIO-nY2uCejs17eP9-50S5_ePbPEERTc1fjRINS8_ovcuGNZ94ZgSj1bk4"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex items-end p-2">
+<span class="bg-white/20 backdrop-blur-md text-white text-[10px] px-2 py-0.5 rounded font-label-mono">HD PRO</span>
+</div>
+</div>
+<div class="flex-grow w-full">
+<div class="flex flex-wrap items-center justify-between mb-2 gap-2">
+<div class="flex items-center gap-3">
+<h4 class="font-headline-lg-mobile text-headline-lg-mobile">Morning Rituals</h4>
+<span class="bg-tertiary-container text-on-tertiary-container text-[10px] font-label-mono px-2 py-1 rounded-full uppercase">Ready</span>
+</div>
+<div class="flex items-center gap-2">
+<div class="flex items-center gap-1 bg-surface-container px-2 py-1 rounded border border-outline-variant">
+<span class="material-symbols-outlined text-[14px]" data-icon="share">share</span>
+<span class="text-[10px] font-label-mono text-on-surface-variant">Instagram</span>
+</div>
+</div>
+</div>
+<div class="flex flex-col md:flex-row md:items-center gap-4 text-on-surface-variant mb-4">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[18px]" data-icon="schedule">schedule</span>
+<span class="font-label-mono text-label-mono">Tomorrow, 10:00 AM</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[18px]" data-icon="analytics">analytics</span>
+<span class="font-label-mono text-label-mono">98% OPTIMIZED</span>
+</div>
+</div>
+<div class="flex justify-between items-center border-t border-outline-variant/30 pt-4">
+<button class="text-primary font-label-mono text-label-mono flex items-center gap-1 hover:underline">
+<span class="material-symbols-outlined text-[16px]" data-icon="edit_calendar">edit_calendar</span>
+                                EDIT TIMING
+                            </button>
+<div class="flex gap-2">
+<button class="p-2 hover:bg-surface-variant rounded-full transition-colors"><span class="material-symbols-outlined" data-icon="preview">preview</span></button>
+<button class="p-2 hover:bg-error-container hover:text-error rounded-full transition-colors"><span class="material-symbols-outlined" data-icon="delete">delete</span></button>
+</div>
+</div>
+</div>
+</div>
+<!-- Card 2 -->
+<div class="group glass-panel p-4 md:p-6 rounded-xl flex flex-col md:flex-row gap-6 items-center border-l-4 border-primary/20 hover:border-primary transition-all duration-300">
+<div class="relative w-full md:w-40 aspect-square md:aspect-video rounded-lg overflow-hidden border border-outline-variant">
+<img class="w-full h-full object-cover" data-alt="A futuristic UI dashboard showing AI data visualizations, line charts, and performance metrics. The background is a sleek, glassmorphic surface with soft blue and primary yellow glowing accents. The mood is high-tech and professional, emphasizing precision and real-time processing." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDGXa24HAICR-N9rUW_MF-GnDmfvD3wLzo4GCxYlF0Ec7gorFEYFb4qyznCkrhYgPtocvTb7mO7TzCBfJT-wZHaWGdbkTz50G0lsoxkU28lbJfv8sjcKz0YVt4QuClKD4PYndDRd2P5WKS66rwXKzi_B1rATr9hVoxy0wAJb2YqJFeObFzZfhgNxfvzju4zKNvdIjMH2ncA02jFT1RYE5D6UNqovS968g1WNC5JufuiKYFcmJ98n59gs9knRwOx5o7piSs62yGtPmc"/>
+</div>
+<div class="flex-grow w-full">
+<div class="flex flex-wrap items-center justify-between mb-2 gap-2">
+<div class="flex items-center gap-3">
+<h4 class="font-headline-lg-mobile text-headline-lg-mobile">Performance Review</h4>
+<span class="bg-surface-container text-on-surface-variant text-[10px] font-label-mono px-2 py-1 rounded-full uppercase border border-outline-variant">Drafting</span>
+</div>
+<div class="flex items-center gap-2">
+<div class="flex items-center gap-1 bg-surface-container px-2 py-1 rounded border border-outline-variant">
+<span class="material-symbols-outlined text-[14px]" data-icon="alternate_email">alternate_email</span>
+<span class="text-[10px] font-label-mono text-on-surface-variant">X (Twitter)</span>
+</div>
+</div>
+</div>
+<div class="flex flex-col md:flex-row md:items-center gap-4 text-on-surface-variant mb-4">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[18px]" data-icon="schedule">schedule</span>
+<span class="font-label-mono text-label-mono">Monday, 09:15 AM</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[18px]" data-icon="sync">sync</span>
+<span class="font-label-mono text-label-mono">GENERATING ASSETS...</span>
+</div>
+</div>
+<div class="flex justify-between items-center border-t border-outline-variant/30 pt-4">
+<button class="text-primary font-label-mono text-label-mono flex items-center gap-1 hover:underline">
+<span class="material-symbols-outlined text-[16px]" data-icon="edit_calendar">edit_calendar</span>
+                                EDIT TIMING
+                            </button>
+<div class="flex gap-2">
+<button class="p-2 hover:bg-surface-variant rounded-full transition-colors"><span class="material-symbols-outlined" data-icon="edit">edit</span></button>
+<button class="p-2 hover:bg-error-container hover:text-error rounded-full transition-colors"><span class="material-symbols-outlined" data-icon="delete">delete</span></button>
+</div>
+</div>
+</div>
+</div>
+<!-- Card 3 -->
+<div class="group glass-panel p-4 md:p-6 rounded-xl flex flex-col md:flex-row gap-6 items-center hover:border-primary transition-all duration-300">
+<div class="relative w-full md:w-40 aspect-square md:aspect-video rounded-lg overflow-hidden border border-outline-variant">
+<img class="w-full h-full object-cover" data-alt="A high-density technical developer terminal showing rows of code, timestamps, and log entries in a glowing monospaced font. The lighting is dark with vibrant cyan and yellow neon highlights. The atmosphere is focused and analytical, designed for a pro power user environment." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBn2fyqNZVk9HeAVcc4v9SkORH7ri1dhxuCM-MkO0oATjTBymZ8j4wtTjPMfl-AApfNn0AeGxLSThptr07FEBzWkWoksc1zOmnrBbnmvEsVOfVZtiCQKYfcoQkM2dQ1fuyatZtjrP8YwpVQakPOWykFNP453ERyPDskUc2wcNp7W_sc9qGZdFiTKUqIbr48RaITYDWNOnuCeIO_2HdDQSn1oT8DN9R21rCWDB33tL_PUtTw71kaKbQKDR_rR8aP_hMdaHnjSYUjwEo"/>
+</div>
+<div class="flex-grow w-full">
+<div class="flex flex-wrap items-center justify-between mb-2 gap-2">
+<div class="flex items-center gap-3">
+<h4 class="font-headline-lg-mobile text-headline-lg-mobile">System Logs Summary</h4>
+<span class="bg-tertiary-container text-on-tertiary-container text-[10px] font-label-mono px-2 py-1 rounded-full uppercase">Ready</span>
+</div>
+<div class="flex items-center gap-2">
+<div class="flex items-center gap-1 bg-surface-container px-2 py-1 rounded border border-outline-variant">
+<span class="material-symbols-outlined text-[14px]" data-icon="work">work</span>
+<span class="text-[10px] font-label-mono text-on-surface-variant">LinkedIn</span>
+</div>
+</div>
+</div>
+<div class="flex flex-col md:flex-row md:items-center gap-4 text-on-surface-variant mb-4">
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[18px]" data-icon="schedule">schedule</span>
+<span class="font-label-mono text-label-mono">Oct 24, 02:00 PM</span>
+</div>
+<div class="flex items-center gap-1">
+<span class="material-symbols-outlined text-[18px]" data-icon="bolt">bolt</span>
+<span class="font-label-mono text-label-mono">LATENCY OPTIMIZED</span>
+</div>
+</div>
+<div class="flex justify-between items-center border-t border-outline-variant/30 pt-4">
+<button class="text-primary font-label-mono text-label-mono flex items-center gap-1 hover:underline">
+<span class="material-symbols-outlined text-[16px]" data-icon="edit_calendar">edit_calendar</span>
+                                EDIT TIMING
+                            </button>
+<div class="flex gap-2">
+<button class="p-2 hover:bg-surface-variant rounded-full transition-colors"><span class="material-symbols-outlined" data-icon="preview">preview</span></button>
+<button class="p-2 hover:bg-error-container hover:text-error rounded-full transition-colors"><span class="material-symbols-outlined" data-icon="delete">delete</span></button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- BottomNavBar (Mobile only) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full h-20 bg-surface/80 backdrop-blur-xl flex justify-around items-center px-4 pb-safe border-t border-outline-variant/50 z-50 rounded-t-full shadow-lg">
+<div class="flex flex-col items-center justify-center text-on-secondary-fixed-variant opacity-70">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-label-mono text-[10px] mt-1">Dashboard</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-secondary-fixed-variant opacity-70">
+<span class="material-symbols-outlined" data-icon="add_box">add_box</span>
+<span class="font-label-mono text-[10px] mt-1">Create</span>
+</div>
+<div class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-4 py-1 shadow-[0_0_12px_rgba(245,255,0,0.4)]">
+<span class="material-symbols-outlined" data-icon="calendar_today" style="font-variation-settings: 'FILL' 1;">calendar_today</span>
+<span class="font-label-mono text-[10px] mt-1">Schedule</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-secondary-fixed-variant opacity-70">
+<span class="material-symbols-outlined" data-icon="trending_up">trending_up</span>
+<span class="font-label-mono text-[10px] mt-1">Trends</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-secondary-fixed-variant opacity-70">
+<span class="material-symbols-outlined" data-icon="account_circle">account_circle</span>
+<span class="font-label-mono text-[10px] mt-1">Profile</span>
+</div>
+</nav>
+<!-- FAB for Desktop (Contextual) -->
+<button class="hidden lg:flex fixed bottom-8 right-8 bg-primary-container text-on-primary-container h-16 w-16 items-center justify-center rounded-2xl shadow-xl active-glow hover:scale-110 transition-transform z-40">
+<span class="material-symbols-outlined text-[32px]" data-icon="bolt">bolt</span>
+</button>
+<script>
+        // Simple micro-interaction for cards
+        document.querySelectorAll('.glass-panel').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.style.transform = 'translateY(-2px)';
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'translateY(0)';
+            });
+        });
+
+        // Simulating telemetry updates
+        setInterval(() => {
+            const latencyElement = document.querySelector('.font-label-mono.text-on-surface-variant');
+            if (latencyElement && latencyElement.innerText.includes('LATENCY')) {
+                const newLatency = Math.floor(Math.random() * 5) + 12;
+                latencyElement.innerText = `LATENCY: ${newLatency}ms`;
+            }
+        }, 3000);
+    </script>
+</body></html>

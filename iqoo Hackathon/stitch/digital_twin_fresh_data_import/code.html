@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Digital Twin Setup - BrandForge</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;700;800&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary": "#f5ff00",
+                        "on-primary": "#000000",
+                        "background": "#f8f9fa",
+                        "surface": "#ffffff",
+                        "surface-variant": "#f3f4f5",
+                        "outline": "#78795f",
+                        "outline-variant": "#e1e3e4",
+                        "secondary": "#5d5e61",
+                        "on-surface": "#191c1d",
+                        "on-surface-variant": "#474832"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "label-mono": ["JetBrains Mono"],
+                        "display-lg": ["Geist"],
+                        "body-md": ["Geist"],
+                        "headline-lg": ["Geist"],
+                        "stat-lg": ["JetBrains Mono"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { font-family: 'Geist', sans-serif; }
+        .mono { font-family: 'JetBrains Mono', monospace; }
+        .pulse-active { animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
+        @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
+        .progress-fill { transition: width 1s ease-in-out; }
+    </style>
+</head>
+<body class="bg-background text-on-surface antialiased flex flex-col min-h-screen pb-20">
+<!-- TopAppBar -->
+<header class="sticky top-0 z-50 bg-surface/80 backdrop-blur-md border-b border-outline-variant px-4 h-16 flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-on-surface font-bold">bolt</span>
+<span class="font-display-lg text-xl font-extrabold tracking-tighter uppercase">BrandForge</span>
+</div>
+<div class="mono text-[10px] font-bold border border-outline-variant px-2 py-1 tracking-widest bg-surface">
+            ON-DEVICE
+        </div>
+</header>
+<main class="flex-1 w-full max-w-md mx-auto px-4 py-6 flex flex-col gap-8">
+<!-- Context Title -->
+<section>
+<div class="mono text-[10px] text-secondary flex items-center gap-2 mb-1 uppercase tracking-widest">
+<span class="material-symbols-outlined text-[14px]">sensors</span>
+                Setup Environment
+            </div>
+<h1 class="text-4xl font-black tracking-tight">Bharat Brews</h1>
+</section>
+<!-- Section 1: Data Sources -->
+<section class="flex flex-col gap-4">
+<div class="flex items-center gap-2 border-b border-outline-variant pb-2 mb-2">
+<span class="material-symbols-outlined text-[18px]">folder_open</span>
+<h2 class="mono text-xs font-bold uppercase tracking-wider">Data Sources</h2>
+</div>
+<!-- Cards Container -->
+<div class="grid gap-3">
+<!-- Import PDF -->
+<button class="flex flex-col items-center justify-center p-6 bg-surface border border-outline-variant rounded-xl hover:border-primary transition-colors group">
+<span class="material-symbols-outlined text-3xl mb-2 group-hover:scale-110 transition-transform">upload_file</span>
+<span class="font-bold text-sm">Import PDF/Docs</span>
+<span class="text-[10px] text-secondary mt-1">Upload brand guidelines or PRDs</span>
+</button>
+<!-- Connect Website -->
+<div class="p-4 bg-surface border border-outline-variant rounded-xl flex flex-col gap-3">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-xl">language</span>
+<span class="font-bold text-sm">Connect Website</span>
+</div>
+<div class="relative">
+<input class="w-full mono text-xs bg-surface-variant border-none rounded p-3 focus:ring-1 focus:ring-primary outline-none" placeholder="https://brand.com" type="text"/>
+</div>
+</div>
+<!-- Paste Text -->
+<button class="flex items-center gap-4 p-4 bg-surface border border-outline-variant rounded-xl hover:bg-surface-variant transition-colors text-left">
+<span class="material-symbols-outlined text-xl">content_paste</span>
+<div>
+<div class="font-bold text-sm">Paste Text/Bio</div>
+<div class="text-[10px] text-secondary">Directly input brand narrative</div>
+</div>
+</button>
+</div>
+</section>
+<!-- Section 2: Syncing Digital Twin -->
+<section class="bg-surface border border-outline-variant rounded-xl p-5 shadow-sm overflow-hidden relative">
+<div class="flex justify-between items-start mb-6">
+<div>
+<h2 class="text-xl font-bold flex items-center gap-2">
+<span class="material-symbols-outlined text-primary animate-spin" style="animation-duration: 4s;">sync</span>
+                        Syncing Digital Twin
+                    </h2>
+<p class="mono text-[10px] text-secondary mt-1">Neural Weights Optimization: In Progress</p>
+</div>
+<div class="bg-primary/10 border border-primary/20 px-2 py-1 rounded-full flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 bg-primary rounded-full pulse-active"></span>
+<span class="mono text-[9px] font-bold text-on-surface">ACTIVE</span>
+</div>
+</div>
+<div class="mb-4">
+<div class="flex justify-between items-end mb-2">
+<span class="mono text-[10px] uppercase font-bold text-secondary">Vector Mapping</span>
+<span class="text-3xl font-black tracking-tighter">78%</span>
+</div>
+<div class="h-1.5 bg-surface-variant rounded-full overflow-hidden">
+<div class="h-full bg-primary progress-fill" style="width: 78%"></div>
+</div>
+</div>
+<div class="flex justify-between border-t border-outline-variant pt-4">
+<div class="text-center flex-1 border-r border-outline-variant">
+<div class="text-xl font-bold mono tracking-tighter">1,024</div>
+<div class="text-[9px] mono text-secondary uppercase">Vectors Stored</div>
+</div>
+<div class="flex-[1.5] pl-4 flex flex-col justify-center">
+<div class="flex justify-between mono text-[9px] text-secondary mb-1">
+<span>EST. TIME:</span>
+<span class="text-on-surface font-bold">14s</span>
+</div>
+<div class="flex justify-between mono text-[9px] text-secondary">
+<span>LOCAL GPU:</span>
+<span class="text-primary font-bold">ENGAGED</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 3: On-Device Analysis -->
+<section>
+<div class="flex items-center justify-between border-b border-outline-variant pb-2 mb-4">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">query_stats</span>
+<h2 class="mono text-xs font-bold uppercase tracking-wider">On-Device Analysis</h2>
+</div>
+<span class="mono text-[9px] bg-surface-variant px-2 py-0.5 rounded">Gemma 4 E2B</span>
+</div>
+<div class="space-y-3">
+<!-- Trait 1 -->
+<div class="bg-surface border border-outline-variant rounded-lg p-4">
+<div class="flex justify-between mb-2">
+<span class="font-bold text-sm">Witty</span>
+<span class="mono text-[10px] text-on-surface bg-primary px-2 py-0.5 font-bold">94%</span>
+</div>
+<p class="mono text-[10px] text-secondary leading-relaxed">Humor quotient detected in 82% of samples. High sarcastic inflection.</p>
+</div>
+<!-- Trait 2 -->
+<div class="bg-surface border border-outline-variant rounded-lg p-4">
+<div class="flex justify-between mb-2">
+<span class="font-bold text-sm">Light Hinglish</span>
+<span class="mono text-[10px] text-on-surface bg-primary px-2 py-0.5 font-bold">88%</span>
+</div>
+<p class="mono text-[10px] text-secondary leading-relaxed">Urban vernacular blend. Frequent code-switching detected.</p>
+</div>
+<!-- Trait 3 -->
+<div class="bg-surface border border-outline-variant rounded-lg p-4">
+<div class="flex justify-between mb-2">
+<span class="font-bold text-sm">Coffee-Obsessed</span>
+<span class="mono text-[10px] text-on-surface bg-primary px-2 py-0.5 font-bold">99%</span>
+</div>
+<p class="mono text-[10px] text-secondary leading-relaxed">Primary semantic entity. Strong clustering around brew terms.</p>
+</div>
+</div>
+</section>
+<!-- Section 4: Console Log Footer -->
+<section class="bg-black text-white/90 p-4 rounded-xl mono text-[10px] leading-tight space-y-1">
+<div class="flex gap-3 opacity-60">
+<span class="w-16">14:02:11</span>
+<span>[E2B] Analyzing post_042.txt...</span>
+</div>
+<div class="flex gap-3">
+<span class="w-16 opacity-60">14:02:11</span>
+<span class="text-primary font-bold">SUCCESS: Vector insertion completed.</span>
+</div>
+<div class="flex gap-3 opacity-60">
+<span class="w-16">14:02:12</span>
+<span>Updating local tensor weights...</span>
+</div>
+<div class="flex gap-3 text-primary animate-pulse">
+<span class="w-16">_</span>
+<span>Ready for query...</span>
+</div>
+</section>
+<!-- Primary Action -->
+<div class="sticky bottom-20 z-40 px-2">
+<button class="w-full bg-primary text-on-primary py-4 rounded-full font-black mono text-sm tracking-tighter flex items-center justify-center gap-3 shadow-xl hover:scale-[1.02] active:scale-95 transition-all">
+                START TRENDING
+                <span class="material-symbols-outlined text-xl">trending_up</span>
+</button>
+</div>
+</main>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 left-0 right-0 bg-surface border-t border-outline-variant h-16 flex items-center justify-around px-2 z-50">
+<button class="flex flex-col items-center gap-1 text-secondary">
+<span class="material-symbols-outlined text-2xl">dashboard</span>
+<span class="text-[9px] font-bold uppercase">Dashboard</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-on-surface">
+<span class="material-symbols-outlined text-2xl" style="font-variation-settings: 'FILL' 1;">add_circle</span>
+<span class="text-[9px] font-bold uppercase">Create</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-secondary">
+<span class="material-symbols-outlined text-2xl">inbox</span>
+<span class="text-[9px] font-bold uppercase">Inbox</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-secondary">
+<span class="material-symbols-outlined text-2xl">rocket_launch</span>
+<span class="text-[9px] font-bold uppercase">Trends</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-secondary">
+<span class="material-symbols-outlined text-2xl">account_circle</span>
+<span class="text-[9px] font-bold uppercase">Profile</span>
+</button>
+</nav>
+</body></html>

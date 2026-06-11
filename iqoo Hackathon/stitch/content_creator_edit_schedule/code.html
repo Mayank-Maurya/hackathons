@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Multi-Modal Synthesis - Content Creator</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;700;800&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "on-secondary": "#ffffff",
+                      "surface-tint": "#5e6300",
+                      "secondary": "#5d5e61",
+                      "on-error": "#ffffff",
+                      "inverse-surface": "#2e3132",
+                      "surface-container-low": "#f3f4f5",
+                      "on-tertiary-fixed-variant": "#004f58",
+                      "surface-container-high": "#e7e8e9",
+                      "surface-bright": "#f8f9fa",
+                      "tertiary-container": "#e0faff",
+                      "on-surface": "#191c1d",
+                      "error": "#ba1a1a",
+                      "surface-container": "#edeeef",
+                      "error-container": "#ffdad6",
+                      "on-tertiary-fixed": "#001f24",
+                      "tertiary": "#006875",
+                      "surface-dim": "#d9dadb",
+                      "surface": "#f8f9fa",
+                      "on-primary": "#ffffff",
+                      "outline-variant": "#c9c8ab",
+                      "primary-fixed-dim": "#c7cf00",
+                      "on-primary-container": "#707400",
+                      "secondary-container": "#e2e2e5",
+                      "secondary-fixed": "#e2e2e5",
+                      "outline": "#78795f",
+                      "on-surface-variant": "#474832",
+                      "on-tertiary": "#ffffff",
+                      "on-primary-fixed-variant": "#474a00",
+                      "on-secondary-fixed": "#1a1c1e",
+                      "on-secondary-fixed-variant": "#454749",
+                      "tertiary-fixed": "#9cf0ff",
+                      "primary-container": "#f5ff00",
+                      "on-error-container": "#93000a",
+                      "secondary-fixed-dim": "#c6c6c9",
+                      "background": "#f8f9fa",
+                      "on-secondary-container": "#636467",
+                      "primary": "#5e6300",
+                      "on-tertiary-container": "#007b8a",
+                      "on-primary-fixed": "#1c1d00",
+                      "surface-variant": "#e1e3e4",
+                      "on-background": "#191c1d",
+                      "primary-fixed": "#e3ec00",
+                      "tertiary-fixed-dim": "#00daf3",
+                      "surface-container-lowest": "#ffffff",
+                      "inverse-primary": "#c7cf00",
+                      "surface-container-highest": "#e1e3e4",
+                      "inverse-on-surface": "#f0f1f2"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.125rem",
+                      "lg": "0.25rem",
+                      "xl": "0.5rem",
+                      "full": "0.75rem"
+              },
+              "spacing": {
+                      "container-max": "1280px",
+                      "unit": "4px",
+                      "gutter": "16px",
+                      "margin-desktop": "32px",
+                      "margin-mobile": "16px"
+              },
+              "fontFamily": {
+                      "label-mono": ["JetBrains Mono"],
+                      "display-lg": ["Geist"],
+                      "body-md": ["Geist"],
+                      "headline-lg": ["Geist"],
+                      "headline-lg-mobile": ["Geist"],
+                      "stat-lg": ["JetBrains Mono"]
+              },
+              "fontSize": {
+                      "label-mono": ["12px", {"lineHeight": "1", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                      "display-lg": ["48px", {"lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "800"}],
+                      "body-md": ["16px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                      "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "headline-lg-mobile": ["24px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                      "stat-lg": ["18px", {"lineHeight": "1", "fontWeight": "700"}]
+              }
+            },
+          }
+        }
+    </script>
+<style>
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(0, 0, 0, 0.08);
+        }
+        .handoff-anim {
+            background: linear-gradient(90deg, #edeeef 0%, #f5ff00 50%, #edeeef 100%);
+            background-size: 200% 100%;
+            animation: shimmer 2.5s infinite linear;
+        }
+        @keyframes shimmer {
+            0% { background-position: 100% 0; }
+            100% { background-position: -100% 0; }
+        }
+        .pulse-dot {
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0% { transform: scale(0.9); opacity: 0.4; }
+            50% { transform: scale(1.1); opacity: 1; }
+            100% { transform: scale(0.9); opacity: 0.4; }
+        }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen pb-24 font-body-md selection:bg-primary-container selection:text-on-primary-container">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-surface/70 backdrop-blur-xl border-b border-outline-variant/30 h-16 flex items-center px-gutter">
+<div class="max-w-container-max mx-auto w-full flex justify-between items-center">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary hover:text-primary-fixed-dim transition-colors cursor-pointer" data-icon="bolt">bolt</span>
+<span class="font-headline-lg-mobile text-headline-lg-mobile font-black text-on-surface tracking-tighter">BrandForge</span>
+</div>
+<div class="flex items-center">
+<span class="font-label-mono text-label-mono text-on-surface-variant bg-surface-container px-3 py-1 rounded-full border border-outline-variant/30">ON-DEVICE</span>
+</div>
+</div>
+</header>
+<main class="pt-20 px-margin-mobile max-w-container-max mx-auto flex flex-col gap-6">
+<!-- 1. Top Section: High-quality input display -->
+<section class="rounded-2xl overflow-hidden shadow-sm relative aspect-[16/9] md:aspect-[21/9]">
+<img alt="Professional Latte Art Input" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida/AP1WRLuCNAgKUVq-2M7hDokOUeqyZCTdz_M_5vtyriEjIjGHUeYr1e1wxHEr8NDNiZBeWufowqbtu0k_T8hl0D9eY99VW7T0be5G5_WOhESeY42toGyCuGxCl7wBUcZBybCodwB4nPrvaP9vSxBGRlR0EcuP22csZZ2VdMpqsD_XP2lCMIn_oCDOWm7ucJdqF1VKgaIO-nY2uCejs17eP9-50S5_ePbPEERTc1fjRINS8_ovcuGNZ94ZgSj1bk4"/>
+<div class="absolute top-4 left-4 font-label-mono text-label-mono bg-surface/90 px-3 py-1.5 rounded-full flex items-center gap-2 backdrop-blur-md border border-outline-variant/20 shadow-lg">
+<span class="material-symbols-outlined text-[16px] text-primary" data-icon="photo_camera">photo_camera</span>
+<span class="text-on-surface">INPUT_FEED_01</span>
+</div>
+</section>
+<!-- 2. Status/Input Bar -->
+<section class="glass-panel rounded-2xl p-6 flex flex-col gap-6 shadow-sm">
+<div class="flex flex-col items-center gap-4">
+<button class="w-20 h-20 bg-primary-container text-on-primary-container rounded-full flex items-center justify-center shadow-[0_0_20px_rgba(245,255,0,0.4)] active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-4xl" data-icon="mic">mic</span>
+</button>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-on-surface">Speak Your Idea</h2>
+</div>
+<!-- Tech Console Log -->
+<div class="bg-inverse-surface text-inverse-on-surface rounded-xl p-4 font-label-mono text-label-mono space-y-2 border border-outline/20">
+<div class="flex items-center gap-2 opacity-80">
+<span class="text-primary-fixed-dim">&gt;&gt;</span>
+<span>On-Device Understanding</span>
+<span class="w-1.5 h-1.5 rounded-full bg-primary pulse-dot"></span>
+</div>
+<div class="flex items-center gap-2 opacity-80">
+<span class="text-primary-fixed-dim">&gt;&gt;</span>
+<span>Voice: 14s recorded.</span>
+</div>
+<div class="flex items-center gap-2 text-primary-fixed">
+<span class="material-symbols-outlined text-[14px]" data-icon="verified_user">verified_user</span>
+<span>PII Redaction Complete</span>
+</div>
+</div>
+</section>
+<!-- 3. Handoff Milestone -->
+<section class="flex items-center justify-between px-2">
+<div class="flex items-center gap-2 font-label-mono text-label-mono text-on-surface-variant">
+<span class="material-symbols-outlined text-primary text-[18px]" data-icon="settings_remote">settings_remote</span>
+<span>ON-DEVICE</span>
+</div>
+<div class="flex-1 mx-6 h-[2px] handoff-anim rounded-full"></div>
+<div class="flex items-center gap-2 font-label-mono text-label-mono text-primary font-bold">
+<span>CLOUD HANDOFF</span>
+<span class="material-symbols-outlined text-[18px]" data-icon="cloud">cloud</span>
+</div>
+</section>
+<!-- 4. Content Tabs -->
+<section class="flex flex-col gap-6">
+<div class="flex gap-3 overflow-x-auto hide-scrollbar">
+<button class="px-5 py-2.5 rounded-full bg-surface-container text-on-surface-variant border border-outline-variant/30 font-label-mono text-label-mono whitespace-nowrap hover:bg-surface-variant transition-colors">Reel Script</button>
+<button class="px-5 py-2.5 rounded-full bg-primary text-on-primary font-bold font-label-mono text-label-mono whitespace-nowrap shadow-lg shadow-primary/20">Instagram Carousel</button>
+<button class="px-5 py-2.5 rounded-full bg-surface-container text-on-surface-variant border border-outline-variant/30 font-label-mono text-label-mono whitespace-nowrap hover:bg-surface-variant transition-colors">X Thread</button>
+</div>
+<!-- 5. Generated Content: 3 distinct slides -->
+<div class="flex gap-6 overflow-x-auto hide-scrollbar snap-x snap-mandatory pb-4">
+<!-- Slide 1 -->
+<div class="glass-panel p-8 rounded-3xl aspect-square flex-shrink-0 w-[85%] md:w-[30%] snap-center flex flex-col justify-center items-center text-center relative hover:shadow-xl transition-all border-primary/20">
+<div class="absolute top-6 left-6 font-label-mono text-label-mono text-primary font-bold">01</div>
+<div class="absolute top-6 right-6 font-label-mono text-label-mono text-on-surface-variant">1/3</div>
+<h3 class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-on-surface mb-4 leading-tight">Morning Rituals</h3>
+<p class="font-body-md text-on-surface-variant leading-relaxed px-2">Elevate your daily grind. It starts with the perfect pour.</p>
+</div>
+<!-- Slide 2 -->
+<div class="glass-panel p-8 rounded-3xl aspect-square flex-shrink-0 w-[85%] md:w-[30%] snap-center flex flex-col justify-center items-center text-center relative hover:shadow-xl transition-all border-transparent">
+<div class="absolute top-6 left-6 font-label-mono text-label-mono text-primary font-bold">02</div>
+<div class="absolute top-6 right-6 font-label-mono text-label-mono text-on-surface-variant">2/3</div>
+<h3 class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-on-surface mb-4 leading-tight">The Art</h3>
+<p class="font-body-md text-on-surface-variant leading-relaxed px-2">Patience and precision. Crafting more than just a drink.</p>
+</div>
+<!-- Slide 3 -->
+<div class="glass-panel p-8 rounded-3xl aspect-square flex-shrink-0 w-[85%] md:w-[30%] snap-center flex flex-col justify-center items-center text-center relative hover:shadow-xl transition-all border-transparent">
+<div class="absolute top-6 left-6 font-label-mono text-label-mono text-primary font-bold">03</div>
+<div class="absolute top-6 right-6 font-label-mono text-label-mono text-on-surface-variant">3/3</div>
+<h3 class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-on-surface mb-4 leading-tight">Sip &amp; Focus</h3>
+<p class="font-body-md text-on-surface-variant leading-relaxed px-2">Fueling the next big idea. What's in your cup?</p>
+</div>
+</div>
+</section><section class="flex flex-col gap-4">
+<div class="flex items-center gap-2 px-2">
+<span class="material-symbols-outlined text-primary" data-icon="description">description</span>
+<h2 class="font-headline-lg-mobile text-[18px] font-bold text-on-surface">Content Script &amp; Captions</h2>
+</div>
+<div class="bg-surface-container-low rounded-2xl p-6 border border-outline-variant/30">
+<div class="flex justify-between items-center mb-4"><div class="flex items-center gap-3"><button class="flex items-center gap-1 px-3 py-1 rounded-full border border-primary/20 text-primary hover:bg-primary/5 transition-colors font-label-mono text-[12px]"><span class="material-symbols-outlined text-[16px]">edit</span><span>Edit Content</span></button><button class="text-primary hover:text-primary-fixed-dim transition-colors flex items-center"><span class="material-symbols-outlined text-[20px]" data-icon="content_copy">content_copy</span></button></div>
+<span class="font-label-mono text-label-mono text-primary font-bold">INSTAGRAM_CAROUSEL_V1</span>
+</div>
+<div class="space-y-4">
+<div class="p-4 bg-surface-container rounded-xl border-l-4 border-primary">
+<p class="font-label-mono text-[12px] text-on-surface-variant mb-1">HOOK</p>
+<p class="font-body-md text-on-surface">Stop settling for average mornings. ☕️✨</p>
+</div>
+<div class="p-4 bg-surface-container rounded-xl">
+<p class="font-label-mono text-[12px] text-on-surface-variant mb-1">BODY</p>
+<p class="font-body-md text-on-surface leading-relaxed">The secret to a high-performance day isn't just the caffeine—it's the ritual. Precision in the pour, patience in the bloom. How are you fueling your focus today?</p>
+</div>
+<div class="p-4 bg-surface-container rounded-xl">
+<p class="font-label-mono text-[12px] text-on-surface-variant mb-1">HASHTAGS</p>
+<p class="font-body-md text-primary">#BrandForge #MorningRitual #CoffeeArt #HighPerformance #CreativeProcess</p>
+</div>
+</div>
+</div>
+</section>
+<!-- 6. Footer Status -->
+<section class="mt-4 mb-8">
+<div class="font-label-mono text-label-mono bg-surface-container rounded-full px-6 py-3 border border-outline-variant/40 flex items-center justify-center gap-3 text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px] text-tertiary" data-icon="auto_awesome">auto_awesome</span>
+<span>Drafted on-device (<span class="text-primary font-bold">0ms cost</span>) <span class="mx-1">→</span> Polished in <span class="font-bold text-on-surface">Cloud</span></span>
+<button class="ml-2 px-4 py-1.5 bg-primary-container text-on-primary-container rounded-full font-bold flex items-center gap-2 shadow-sm active:scale-95 transition-transform"><span class="material-symbols-outlined text-[18px]">calendar_month</span><span>Schedule Post</span></button></div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full h-20 flex justify-around items-center px-4 pb-safe bg-surface/80 backdrop-blur-xl border-t border-outline-variant/50 shadow-lg z-50 rounded-t-[32px]">
+<a class="flex flex-col items-center justify-center text-on-secondary-fixed-variant opacity-70 hover:opacity-100 hover:text-primary transition-all font-label-mono text-label-mono" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="mt-1">Dashboard</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-full px-5 py-1.5 shadow-[0_0_12px_rgba(245,255,0,0.4)] scale-105 duration-200 ease-out font-label-mono text-label-mono" href="#">
+<span class="material-symbols-outlined font-bold" data-icon="add_box">add_box</span>
+<span class="mt-1 font-bold">Create</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-secondary-fixed-variant opacity-70 hover:opacity-100 hover:text-primary transition-all font-label-mono text-label-mono" href="#">
+<span class="material-symbols-outlined" data-icon="mail">mail</span>
+<span class="mt-1">Inbox</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-secondary-fixed-variant opacity-70 hover:opacity-100 hover:text-primary transition-all font-label-mono text-label-mono" href="#">
+<span class="material-symbols-outlined" data-icon="trending_up">trending_up</span>
+<span class="mt-1">Trends</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-secondary-fixed-variant opacity-70 hover:opacity-100 hover:text-primary transition-all font-label-mono text-label-mono" href="#">
+<span class="material-symbols-outlined" data-icon="account_circle">account_circle</span>
+<span class="mt-1">Profile</span>
+</a>
+</nav>
+</body></html>

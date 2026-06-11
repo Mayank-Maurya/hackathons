@@ -1,0 +1,4 @@
+We need to implement trend page,
+fetch random trends and take the idea from it and directly generate content.
+so the list of trends will come on trends page when i click jack this, and make the content. and transition to create page.
+Keep 5-10 list items of trends.
